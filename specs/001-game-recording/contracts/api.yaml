@@ -1,0 +1,217 @@
+openapi: 3.0.3
+info:
+  title: Goban API
+  description: API for sharing Go games
+  version: 1.0.0
+
+servers:
+  - url: /api
+    description: API base path
+
+paths:
+  /games:
+    post:
+      summary: Share a game
+      description: Upload a game to the server to generate a shareable link
+      operationId: shareGame
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShareGameRequest'
+      responses:
+        '201':
+          description: Game shared successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShareGameResponse'
+        '400':
+          description: Invalid game data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /games/{shareId}:
+    get:
+      summary: Get a shared game
+      description: Retrieve a game by its share ID (no authentication required)
+      operationId: getSharedGame
+      parameters:
+        - name: shareId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9]{8}$'
+          description: 8-character alphanumeric share ID
+      responses:
+        '200':
+          description: Game found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedGame'
+        '404':
+          description: Game not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    delete:
+      summary: Revoke game sharing
+      description: Remove a shared game (requires owner token)
+      operationId: revokeSharing
+      parameters:
+        - name: shareId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9]{8}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevokeRequest'
+      responses:
+        '204':
+          description: Sharing revoked successfully
+        '401':
+          description: Invalid owner token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Game not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    Position:
+      type: object
+      required:
+        - x
+        - y
+      properties:
+        x:
+          type: integer
+          minimum: 0
+          maximum: 18
+        y:
+          type: integer
+          minimum: 0
+          maximum: 18
+
+    Move:
+      type: object
+      required:
+        - type
+        - color
+        - timestamp
+      properties:
+        type:
+          type: string
+          enum: [place, pass, resign]
+        position:
+          $ref: '#/components/schemas/Position'
+        color:
+          type: string
+          enum: [black, white]
+        timestamp:
+          type: string
+          format: date-time
+
+    ShareGameRequest:
+      type: object
+      required:
+        - boardSize
+        - moves
+      properties:
+        boardSize:
+          type: integer
+          enum: [9, 13, 19]
+        moves:
+          type: array
+          items:
+            $ref: '#/components/schemas/Move'
+        title:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 500
+
+    ShareGameResponse:
+      type: object
+      required:
+        - shareId
+        - ownerToken
+        - url
+      properties:
+        shareId:
+          type: string
+          pattern: '^[A-Za-z0-9]{8}$'
+          example: 'abc12XYZ'
+        ownerToken:
+          type: string
+          description: Token to revoke sharing (store securely)
+        url:
+          type: string
+          format: uri
+          example: 'https://goban.example.com/g/abc12XYZ'
+
+    SharedGame:
+      type: object
+      required:
+        - shareId
+        - boardSize
+        - moves
+        - createdAt
+      properties:
+        shareId:
+          type: string
+        boardSize:
+          type: integer
+          enum: [9, 13, 19]
+        moves:
+          type: array
+          items:
+            $ref: '#/components/schemas/Move'
+        title:
+          type: string
+        description:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    RevokeRequest:
+      type: object
+      required:
+        - ownerToken
+      properties:
+        ownerToken:
+          type: string
+          description: Token received when sharing the game
+
+    Error:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          example: 'NOT_FOUND'
+        message:
+          type: string
+          example: 'Game not found'
