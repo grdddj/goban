@@ -1,50 +1,121 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+==================
+Version change: 0.0.0 → 1.0.0 (initial ratification)
+Modified principles: N/A (initial version)
+Added sections:
+  - Core Principles (3): Test-First, Simplicity, Game Logic Integrity
+  - Development Workflow
+  - Quality Standards
+  - Governance
+Removed sections: N/A
+Templates requiring updates:
+  - .specify/templates/plan-template.md: ✅ compatible (Constitution Check section exists)
+  - .specify/templates/spec-template.md: ✅ compatible (user stories align with TDD principle)
+  - .specify/templates/tasks-template.md: ✅ compatible (test-first workflow documented)
+Follow-up TODOs: None
+-->
+
+# Goban Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Test-First Development (NON-NEGOTIABLE)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+All feature implementation MUST follow the Test-Driven Development cycle:
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+1. **Write tests first** - Define expected behavior before implementation
+2. **Verify tests fail** - Confirm tests fail for the right reason (red phase)
+3. **Implement minimum code** - Write only enough code to pass tests (green phase)
+4. **Refactor** - Improve code quality while keeping tests green
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Rationale**: Go game logic involves complex rules (ko, captures, scoring) where bugs
+are subtle and hard to detect. TDD ensures correctness and prevents regressions as the
+codebase evolves.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. Simplicity First (YAGNI)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Every addition to the codebase MUST be justified by a concrete, immediate need:
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Start with the simplest solution that works
+- Avoid premature optimization until profiling proves necessity
+- No speculative features or "just in case" abstractions
+- Prefer deletion over deprecation; remove unused code immediately
+- Three similar lines of code are better than a premature abstraction
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Rationale**: Go is a game with elegant, simple rules. The implementation should
+reflect this elegance. Complexity accumulates quickly and is expensive to remove.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### III. Game Logic Integrity
+
+The core Go game engine MUST be:
+
+- **Deterministic**: Same inputs always produce same outputs
+- **Rules-compliant**: Implement standard Go rules (Japanese or Chinese scoring, ko rule,
+  superko as optional extension)
+- **Separated from UI**: Game logic MUST be testable without any rendering dependencies
+- **Well-documented edge cases**: Ko, snapback, seki, and scoring edge cases MUST have
+  explicit tests
+
+**Rationale**: A Go game implementation is only valuable if it correctly enforces the
+rules. Mixing UI concerns with game logic makes testing difficult and bugs harder to
+isolate.
+
+## Development Workflow
+
+### Code Review Requirements
+
+- All changes MUST pass automated tests before merge
+- Game logic changes require review of associated test coverage
+- UI changes SHOULD include visual verification
+
+### Testing Standards
+
+- Unit tests for all game logic functions
+- Integration tests for complete game scenarios (opening, midgame, endgame, scoring)
+- Browser tests for critical user interactions (placing stones, passing, resigning)
+
+### Technology Stack
+
+- **Language**: TypeScript (strict mode enabled)
+- **Platform**: Modern web browsers (ES2020+)
+- **Testing**: Vitest for unit/integration tests
+- **Build**: Standard TypeScript toolchain
+
+## Quality Standards
+
+### Performance
+
+- Board state operations MUST complete in < 16ms (60fps compatibility)
+- No blocking operations during game play
+
+### Accessibility
+
+- Keyboard navigation SHOULD be supported for stone placement
+- Screen reader support SHOULD be considered for game state announcements
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices for the Goban project.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Amendment Process
+
+1. Propose amendment with rationale
+2. Assess impact on existing code and templates
+3. Update constitution with version increment
+4. Propagate changes to dependent templates
+5. Document migration steps if breaking changes
+
+### Versioning Policy
+
+- **MAJOR**: Principle removal or backward-incompatible redefinition
+- **MINOR**: New principle added or existing principle materially expanded
+- **PATCH**: Clarifications, wording improvements, non-semantic changes
+
+### Compliance
+
+- All pull requests MUST verify compliance with core principles
+- Complexity beyond these principles MUST be justified in the PR description
+- Constitution violations block merge
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-02 | **Last Amended**: 2026-01-02
