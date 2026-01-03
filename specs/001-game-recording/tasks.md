@@ -25,13 +25,13 @@
 
 **Purpose**: Initialize project structure, dependencies, and build configuration
 
-- [ ] T001 Create project directory structure per plan.md in repository root
-- [ ] T002 Initialize frontend with Vite + React + TypeScript in package.json
-- [ ] T003 [P] Configure TypeScript strict mode in tsconfig.json
-- [ ] T004 [P] Configure Vitest for testing in vite.config.ts
-- [ ] T005 [P] Initialize backend Node.js project in server/package.json
-- [ ] T006 [P] Configure SQLite database setup in server/src/db.ts
-- [ ] T007 [P] Configure Playwright for e2e testing in playwright.config.ts
+- [x] T001 Create project directory structure per plan.md in repository root
+- [x] T002 Initialize frontend with Vite + React + TypeScript in package.json
+- [x] T003 [P] Configure TypeScript strict mode in tsconfig.json
+- [x] T004 [P] Configure Vitest for testing in vite.config.ts
+- [x] T005 [P] Initialize backend Node.js project in server/package.json
+- [x] T006 [P] Configure SQLite database setup in server/src/db.ts
+- [x] T007 [P] Configure Playwright for e2e testing in playwright.config.ts
 
 **Checkpoint**: Project compiles, `npm run dev` starts frontend, `npm run dev` in server/ starts backend
 
@@ -43,11 +43,11 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 Create shared types (Stone, Position, BoardSize, Move, Game) in src/engine/types.ts
-- [ ] T009 [P] Create IndexedDB wrapper for local storage in src/storage/local.ts
-- [ ] T010 [P] Create API client stub for sharing in src/storage/api.ts
-- [ ] T011 Create React app shell with routing in src/App.tsx
-- [ ] T012 [P] Create Home page component stub in src/pages/Home.tsx
+- [x] T008 Create shared types (Stone, Position, BoardSize, Move, Game) in src/engine/types.ts
+- [x] T009 [P] Create IndexedDB wrapper for local storage in src/storage/local.ts
+- [x] T010 [P] Create API client stub for sharing in src/storage/api.ts
+- [x] T011 Create React app shell with routing in src/App.tsx
+- [x] T012 [P] Create Home page component stub in src/pages/Home.tsx
 
 **Checkpoint**: Foundation ready - types defined, storage stubs exist, app loads with routing
 
@@ -63,13 +63,13 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation (Constitution Principle I)**
 
-- [ ] T013 [P] [US1] Unit tests for board creation (9x9, 13x13, 19x19) in tests/engine/board.test.ts
-- [ ] T014 [P] [US1] Unit tests for stone placement in tests/engine/board.test.ts
-- [ ] T015 [P] [US1] Unit tests for liberty counting in tests/engine/rules.test.ts
-- [ ] T016 [P] [US1] Unit tests for capture detection in tests/engine/rules.test.ts
-- [ ] T017 [P] [US1] Unit tests for ko rule violation in tests/engine/rules.test.ts
-- [ ] T018 [P] [US1] Unit tests for suicide move prevention in tests/engine/rules.test.ts
-- [ ] T019 [P] [US1] Unit tests for pass and resign moves in tests/engine/game.test.ts
+- [x] T013 [P] [US1] Unit tests for board creation (9x9, 13x13, 19x19) in tests/engine/board.test.ts
+- [x] T014 [P] [US1] Unit tests for stone placement in tests/engine/board.test.ts
+- [x] T015 [P] [US1] Unit tests for liberty counting in tests/engine/rules.test.ts
+- [x] T016 [P] [US1] Unit tests for capture detection in tests/engine/rules.test.ts
+- [x] T017 [P] [US1] Unit tests for ko rule violation in tests/engine/rules.test.ts
+- [x] T018 [P] [US1] Unit tests for suicide move prevention in tests/engine/rules.test.ts
+- [x] T019 [P] [US1] Unit tests for pass and resign moves in tests/engine/game.test.ts
 - [ ] T020 [P] [US1] Integration test for complete game recording in tests/integration/record-game.test.ts
 - [ ] T021 [P] [US1] E2E test: create new game with board size selection in tests/e2e/record-game.spec.ts
 - [ ] T022 [P] [US1] E2E test: place stones and verify alternating colors in tests/e2e/record-game.spec.ts
@@ -80,23 +80,23 @@
 
 ### Implementation for User Story 1
 
-- [ ] T027 [US1] Implement Board class with stone placement in src/engine/board.ts
-- [ ] T028 [US1] Implement liberty counting algorithm in src/engine/rules.ts
-- [ ] T029 [US1] Implement capture detection in src/engine/rules.ts
-- [ ] T030 [US1] Implement ko rule validation in src/engine/rules.ts
-- [ ] T031 [US1] Implement suicide move prevention in src/engine/rules.ts
-- [ ] T032 [US1] Implement move validation (combines all rules) in src/engine/rules.ts
-- [ ] T033 [US1] Implement Game class with move history in src/engine/game.ts
-- [ ] T034 [US1] Implement pass and resign actions in src/engine/game.ts
-- [ ] T035 [P] [US1] Create Board component with Canvas rendering in src/components/Board/Board.tsx
-- [ ] T036 [P] [US1] Create stone placement click handler in src/components/Board/Board.tsx
-- [ ] T037 [US1] Create useGame hook for game state management in src/hooks/useGame.ts
-- [ ] T038 [US1] Implement game persistence to IndexedDB in src/storage/local.ts
-- [ ] T039 [US1] Implement auto-save (30-second interval) in src/hooks/useAutoSave.ts
-- [ ] T040 [US1] Create Record page with board and game controls in src/pages/Record.tsx
-- [ ] T041 [US1] Create GameControls component (pass, resign, save) in src/components/Controls/GameControls.tsx
-- [ ] T042 [US1] Add "New Game" flow with board size selection in src/pages/Home.tsx
-- [ ] T043 [US1] Create GameList component showing saved games in src/components/GameList/GameList.tsx
+- [x] T027 [US1] Implement Board class with stone placement in src/engine/board.ts
+- [x] T028 [US1] Implement liberty counting algorithm in src/engine/rules.ts
+- [x] T029 [US1] Implement capture detection in src/engine/rules.ts
+- [x] T030 [US1] Implement ko rule validation in src/engine/rules.ts
+- [x] T031 [US1] Implement suicide move prevention in src/engine/rules.ts
+- [x] T032 [US1] Implement move validation (combines all rules) in src/engine/rules.ts
+- [x] T033 [US1] Implement Game class with move history in src/engine/game.ts
+- [x] T034 [US1] Implement pass and resign actions in src/engine/game.ts
+- [x] T035 [P] [US1] Create Board component with Canvas rendering in src/components/Board/Board.tsx
+- [x] T036 [P] [US1] Create stone placement click handler in src/components/Board/Board.tsx
+- [x] T037 [US1] Create useGame hook for game state management in src/hooks/useGame.ts
+- [x] T038 [US1] Implement game persistence to IndexedDB in src/storage/local.ts
+- [x] T039 [US1] Implement auto-save (30-second interval) in src/hooks/useAutoSave.ts
+- [x] T040 [US1] Create Record page with board and game controls in src/pages/Record.tsx
+- [x] T041 [US1] Create GameControls component (pass, resign, save) in src/components/Controls/GameControls.tsx
+- [x] T042 [US1] Add "New Game" flow with board size selection in src/pages/Home.tsx
+- [x] T043 [US1] Create GameList component showing saved games in src/components/GameList/GameList.tsx
 
 **Checkpoint**: User Story 1 complete - can create game, place stones, see captures, save and reload
 
@@ -110,8 +110,8 @@
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T044 [P] [US2] Unit tests for computeBoardState at specific move in tests/engine/game.test.ts
-- [ ] T045 [P] [US2] Unit tests for navigation (next, prev, first, last) in tests/engine/game.test.ts
+- [x] T044 [P] [US2] Unit tests for computeBoardState at specific move in tests/engine/replay.test.ts
+- [x] T045 [P] [US2] Unit tests for navigation (next, prev, first, last) in tests/engine/replay.test.ts
 - [ ] T046 [P] [US2] Integration test for replay navigation in tests/integration/replay-game.test.ts
 - [ ] T047 [P] [US2] E2E test: open saved game in replay mode in tests/e2e/replay-game.spec.ts
 - [ ] T048 [P] [US2] E2E test: next/previous navigation updates board in tests/e2e/replay-game.spec.ts
@@ -121,12 +121,12 @@
 
 ### Implementation for User Story 2
 
-- [ ] T052 [US2] Implement computeBoardState function (board at any move N) in src/engine/game.ts
-- [ ] T053 [US2] Create useReplay hook with navigation state in src/hooks/useReplay.ts
-- [ ] T054 [US2] Create ReplayControls component (next, prev, first, last buttons) in src/components/Controls/ReplayControls.tsx
-- [ ] T055 [US2] Create MoveSlider component for jump-to-move in src/components/Controls/MoveSlider.tsx
-- [ ] T056 [US2] Create Replay page integrating board and controls in src/pages/Replay.tsx
-- [ ] T057 [US2] Add "View/Replay" action to GameList items in src/components/GameList/GameList.tsx
+- [x] T052 [US2] Implement computeBoardState function (board at any move N) in src/engine/game.ts
+- [x] T053 [US2] Create useReplay hook with navigation state in src/hooks/useReplay.ts
+- [x] T054 [US2] Create ReplayControls component (next, prev, first, last buttons) in src/components/Controls/ReplayControls.tsx
+- [x] T055 [US2] Create MoveSlider component for jump-to-move in src/components/Controls/ReplayControls.tsx (combined)
+- [x] T056 [US2] Create Replay page integrating board and controls in src/pages/Replay.tsx
+- [x] T057 [US2] Add "View/Replay" action to GameList items in src/components/GameList/GameList.tsx
 
 **Checkpoint**: User Story 2 complete - can open saved game, navigate through all moves
 
@@ -153,19 +153,19 @@
 
 ### Implementation for User Story 3
 
-- [ ] T068 [US3] Implement share ID generation in server/src/utils/shareId.ts
-- [ ] T069 [US3] Create SharedGame database model in server/src/models/sharedGame.ts
-- [ ] T070 [US3] Implement POST /api/games endpoint in server/src/routes/games.ts
-- [ ] T071 [US3] Implement GET /api/games/:shareId endpoint in server/src/routes/games.ts
-- [ ] T072 [US3] Implement DELETE /api/games/:shareId endpoint in server/src/routes/games.ts
-- [ ] T073 [US3] Implement shareGame function in API client in src/storage/api.ts
-- [ ] T074 [US3] Implement getSharedGame function in API client in src/storage/api.ts
-- [ ] T075 [US3] Implement revokeSharing function in API client in src/storage/api.ts
-- [ ] T076 [US3] Create ShareButton component with copy-to-clipboard in src/components/Controls/ShareButton.tsx
-- [ ] T077 [US3] Add share UI to GameList items in src/components/GameList/GameList.tsx
-- [ ] T078 [US3] Create Shared page for viewing shared games in src/pages/Shared.tsx
-- [ ] T079 [US3] Add /g/:shareId route for shared games in src/App.tsx
-- [ ] T080 [US3] Update LocalGame with share status after upload in src/storage/local.ts
+- [x] T068 [US3] Implement share ID generation in server/src/utils/shareId.ts
+- [x] T069 [US3] Create SharedGame database model in server/src/models/sharedGame.ts
+- [x] T070 [US3] Implement POST /api/games endpoint in server/src/routes/games.ts
+- [x] T071 [US3] Implement GET /api/games/:shareId endpoint in server/src/routes/games.ts
+- [x] T072 [US3] Implement DELETE /api/games/:shareId endpoint in server/src/routes/games.ts
+- [x] T073 [US3] Implement shareGame function in API client in src/storage/api.ts
+- [x] T074 [US3] Implement getSharedGame function in API client in src/storage/api.ts
+- [x] T075 [US3] Implement revokeSharing function in API client in src/storage/api.ts
+- [x] T076 [US3] Create ShareButton component with copy-to-clipboard in src/components/Controls/ShareButton.tsx
+- [x] T077 [US3] Add share UI to GameList items in src/components/GameList/GameList.tsx
+- [x] T078 [US3] Create Shared page for viewing shared games in src/pages/Shared.tsx
+- [x] T079 [US3] Add /g/:shareId route for shared games in src/App.tsx
+- [x] T080 [US3] Update LocalGame with share status after upload in src/storage/local.ts
 
 **Checkpoint**: User Story 3 complete - can share games, open shared links, revoke sharing
 
@@ -175,11 +175,11 @@
 
 **Purpose**: Final improvements and validation
 
-- [ ] T081 [P] Add error messages for illegal moves (ko, suicide) in src/components/Board/Board.tsx
-- [ ] T082 [P] Add loading states for async operations in src/components/common/Loading.tsx
-- [ ] T083 [P] Add "Game not found" error page for invalid share links in src/pages/NotFound.tsx
-- [ ] T084 [P] Add keyboard shortcuts for replay navigation in src/hooks/useReplay.ts
-- [ ] T085 Run full unit and integration test suite and fix any failures
+- [x] T081 [P] Add error messages for illegal moves (ko, suicide) in src/hooks/useGame.ts
+- [x] T082 [P] Add loading states for async operations in src/components/common/Loading.tsx
+- [x] T083 [P] Add "Game not found" error page for invalid share links in src/pages/NotFound.tsx
+- [x] T084 [P] Add keyboard shortcuts for replay navigation in src/pages/Replay.tsx (in component)
+- [x] T085 Run full unit and integration test suite and fix any failures
 - [ ] T086 Run full e2e test suite (Playwright) and fix any failures
 - [ ] T087 Run quickstart.md validation (manual walkthrough)
 - [ ] T088 Performance test: verify board operations < 16ms with 500-move game

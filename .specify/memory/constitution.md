@@ -82,6 +82,15 @@ isolate.
 - **Testing**: Vitest for unit/integration tests
 - **Build**: Standard TypeScript toolchain
 
+### Styling Standards
+
+- **CSS Framework**: Tailwind CSS v4
+- **Padding/Margin**: Use inline styles for padding and margin (e.g., `style={{ padding: '8px' }}`)
+  rather than Tailwind spacing classes (e.g., `p-2`), as Tailwind v4 spacing utilities may not
+  work reliably in all contexts
+- **Colors/Layout**: Tailwind utility classes are preferred for colors, flexbox, grid, and
+  responsive breakpoints
+
 ## Quality Standards
 
 ### Performance
