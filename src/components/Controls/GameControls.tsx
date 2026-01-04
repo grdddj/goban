@@ -42,64 +42,89 @@ export default function GameControls({
   const hasNavigation = onFirst && onPrev && onNext && onLast && totalMoves > 0;
 
   return (
-    <div
-      className="game-controls control-panel"
-      style={{
-        padding: '16px',
-        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.05)',
-      }}
-    >
+    <div className="game-controls control-panel" style={{ padding: '20px' }}>
       {/* Game Status Header */}
-      <div className="pb-4 border-b border-border">
+      <div className="border-b border-border" style={{ paddingBottom: '20px' }}>
         <div className="flex items-center gap-3 mb-3">
-          <span
-            className={`w-6 h-6 rounded-full ${currentPlayer === 'black' ? 'bg-black-stone' : 'bg-white-stone'}`}
-            style={{
-              boxShadow:
-                currentPlayer === 'black'
-                  ? 'inset 0 -2px 4px rgba(255,255,255,0.2), 0 2px 4px rgba(0,0,0,0.3)'
-                  : 'inset 0 -2px 4px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.2)',
-            }}
-            aria-label={`${currentPlayer} to play`}
-          />
-          <span className="text-lg font-medium">
-            {isGameOver
-              ? 'Game Over'
-              : isViewingHistory
-                ? 'Viewing history'
-                : `${currentPlayer.charAt(0).toUpperCase()}${currentPlayer.slice(1)} to play`}
-          </span>
+          <div className="relative">
+            <span
+              className={`block w-7 h-7 rounded-full ${currentPlayer === 'black' ? 'bg-black-stone' : 'bg-white-stone'}`}
+              style={{
+                boxShadow:
+                  currentPlayer === 'black'
+                    ? 'inset 0 -3px 6px rgba(255,255,255,0.15), 0 2px 6px rgba(0,0,0,0.3)'
+                    : 'inset 0 -3px 6px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05)',
+              }}
+              aria-label={`${currentPlayer} to play`}
+            />
+            {!isGameOver && !isViewingHistory && (
+              <span
+                className="absolute -right-0.5 -top-0.5 w-2.5 h-2.5 rounded-full bg-accent"
+                style={{ animation: 'pulse-subtle 2s ease-in-out infinite' }}
+              />
+            )}
+          </div>
+          <div>
+            <span
+              className="text-lg font-medium block"
+              style={{ fontFamily: 'var(--font-display)' }}
+              aria-label="Game status"
+            >
+              {isGameOver
+                ? 'Game Over'
+                : isViewingHistory
+                  ? 'Reviewing'
+                  : `${currentPlayer.charAt(0).toUpperCase()}${currentPlayer.slice(1)} to play`}
+            </span>
+          </div>
         </div>
-        <div className="text-sm text-text-secondary flex gap-4">
-          <span>
-            Move: {viewMoveIndex} / {totalMoves}
-          </span>
-          <span>
-            Captures: B {captures.black} · W {captures.white}
-          </span>
+        <div className="flex gap-5 text-sm text-text-muted" aria-label="Move counter">
+          <div className="flex items-center gap-1.5">
+            <span className="text-text-secondary font-medium">{viewMoveIndex}</span>
+            <span className="opacity-50">/</span>
+            <span>{totalMoves}</span>
+            <span className="ml-1 opacity-60">moves</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="flex items-center gap-1">
+              <span className="w-3 h-3 rounded-full bg-black-stone inline-block" />
+              <span className="font-medium text-text-secondary">{captures.black}</span>
+            </span>
+            <span className="opacity-30">·</span>
+            <span className="flex items-center gap-1">
+              <span
+                className="w-3 h-3 rounded-full bg-white-stone inline-block"
+                style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.1)' }}
+              />
+              <span className="font-medium text-text-secondary">{captures.white}</span>
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Navigation */}
       {hasNavigation && (
-        <NavigationButtons
-          onFirst={onFirst}
-          onPrev={onPrev}
-          onNext={onNext}
-          onLast={onLast}
-          canGoBack={viewMoveIndex > 0}
-          canGoForward={viewMoveIndex < totalMoves}
-          size="md"
-        />
+        <div className="py-1">
+          <NavigationButtons
+            onFirst={onFirst}
+            onPrev={onPrev}
+            onNext={onNext}
+            onLast={onLast}
+            canGoBack={viewMoveIndex > 0}
+            canGoForward={viewMoveIndex < totalMoves}
+            size="md"
+          />
+        </div>
       )}
 
       {/* Action Buttons */}
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2.5">
         <button
           onClick={onPass}
           disabled={isGameOver || isViewingHistory}
           title="Pass your turn"
-          className="px-4 py-3 bg-hover-bg border-2 border-transparent rounded-lg cursor-pointer font-medium hover:border-text-primary hover:bg-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-transparent disabled:hover:bg-hover-bg"
+          aria-label="Pass turn"
+          className="btn btn-secondary"
         >
           Pass
         </button>
@@ -107,7 +132,8 @@ export default function GameControls({
           onClick={onResign}
           disabled={isGameOver || isViewingHistory}
           title="Resign the game"
-          className="px-4 py-3 bg-error-bg border-2 border-transparent text-error rounded-lg cursor-pointer font-medium hover:border-error transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-transparent"
+          aria-label="Resign game"
+          className="btn btn-danger"
         >
           Resign
         </button>
@@ -115,7 +141,8 @@ export default function GameControls({
           <button
             onClick={onSave}
             title="Save game"
-            className="px-4 py-3 bg-text-primary text-white border-2 border-text-primary rounded-lg cursor-pointer font-medium hover:bg-[#333] hover:border-[#333] transition-colors"
+            aria-label="Save and exit"
+            className="btn btn-primary"
           >
             Save & Exit
           </button>
@@ -124,7 +151,7 @@ export default function GameControls({
 
       {/* Share Button */}
       {game && onGameShared && totalMoves > 0 && (
-        <div className="pt-4 border-t border-border">
+        <div className="border-t border-border" style={{ paddingTop: '20px' }}>
           <ShareButton game={game} onShared={onGameShared} />
         </div>
       )}

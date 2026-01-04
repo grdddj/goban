@@ -35,6 +35,7 @@ export default function ErrorScreen({
         <button
           onClick={handleAction}
           className="px-6 py-3 bg-text-primary text-white rounded-lg cursor-pointer hover:bg-[#333] transition-colors"
+          aria-label={actionLabel}
         >
           {actionLabel}
         </button>

@@ -75,21 +75,32 @@ export default function Record() {
 
       {error && (
         <div
-          className="flex items-center justify-between mx-6 mt-4 p-4 bg-error-bg text-error rounded-lg"
+          className="flex items-center justify-between mt-3 p-4 bg-error-bg text-error rounded-xl border border-error/20"
           role="alert"
+          style={{ animation: 'slideUp 0.3s ease-out' }}
         >
-          <span>{error}</span>
+          <span className="text-sm font-medium">{error}</span>
           <button
             onClick={clearError}
-            className="dismiss-btn ml-4 bg-transparent border-none text-error text-xl leading-none cursor-pointer hover:opacity-70"
+            className="ml-4 p-1 rounded-lg hover:bg-error/10 transition-colors"
             aria-label="Dismiss error"
           >
-            ×
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
           </button>
         </div>
       )}
 
-      <div className="record-content page-content" style={{ marginTop: '8px' }}>
+      <div className="record-content page-content" style={{ marginTop: '12px' }}>
         <div className="board-container-wrapper">
           <Board
             boardState={boardState}

@@ -251,14 +251,30 @@ export default function Board({
       ref={containerRef}
       className="board-container w-full h-full flex justify-center items-start lg:items-center"
     >
-      <canvas
-        ref={canvasRef}
-        style={{ width: canvasSize, height: canvasSize }}
-        onClick={handleClick}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className={`board-canvas rounded shadow-lg ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}
-      />
+      <div
+        className="relative rounded-2xl"
+        style={{
+          padding: '8px',
+          background: 'linear-gradient(145deg, #c9a040 0%, #b8923a 100%)',
+          boxShadow: `
+            0 20px 60px rgba(180, 140, 60, 0.3),
+            0 8px 24px rgba(0, 0, 0, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.1)
+          `,
+        }}
+      >
+        <canvas
+          ref={canvasRef}
+          style={{ width: canvasSize, height: canvasSize }}
+          onClick={handleClick}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          className={`board-canvas rounded-xl ${disabled ? 'cursor-not-allowed opacity-90' : 'cursor-pointer'}`}
+          aria-label={`Go board ${boardSize} by ${boardSize}`}
+          role="img"
+        />
+      </div>
     </div>
   );
 }

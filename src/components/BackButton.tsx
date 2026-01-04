@@ -11,25 +11,28 @@ export default function BackButton({ label = 'Back', to = '/' }: BackButtonProps
   return (
     <button
       onClick={() => navigate(to)}
-      className="back-button group flex items-center gap-3 rounded-xl cursor-pointer transition-all active:scale-[0.97]"
+      className="back-button group flex items-center gap-2 rounded-xl cursor-pointer transition-all duration-200 bg-text-primary text-surface hover:bg-[#2d2a26] active:scale-[0.97]"
       style={{
-        padding: '10px 18px 10px 14px',
-        background: 'linear-gradient(135deg, #1a1a1a 0%, #333 100%)',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.1)',
+        padding: '10px 16px',
+        boxShadow: '0 2px 8px rgba(26, 24, 22, 0.2)',
       }}
+      aria-label={`Navigate back: ${label}`}
     >
-      <span
-        className="flex items-center justify-center text-white transition-transform group-hover:-translate-x-0.5"
-        style={{ fontSize: '16px', width: '20px' }}
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="transition-transform duration-200 group-hover:-translate-x-0.5"
       >
-        ←
-      </span>
-      <span
-        className="text-white font-semibold"
-        style={{ fontSize: '14px', letterSpacing: '0.3px' }}
-      >
-        {label}
-      </span>
+        <line x1="19" y1="12" x2="5" y2="12" />
+        <polyline points="12 19 5 12 12 5" />
+      </svg>
+      <span className="text-sm font-medium">{label}</span>
     </button>
   );
 }
