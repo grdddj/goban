@@ -3,6 +3,9 @@ import { test, expect } from './fixtures';
 const API_BASE = 'http://localhost:3001';
 
 test.describe('Game Sharing Integration', () => {
+  // Sharing tests need longer timeouts due to API interactions
+  test.setTimeout(30000);
+
   test.beforeEach(async ({ resetDb }) => {
     // resetDb fixture resets the database before each test
     void resetDb;
@@ -25,16 +28,16 @@ test.describe('Game Sharing Integration', () => {
     await page.mouse.click(box.x + cellSize * 7, box.y + cellSize * 3); // Black
 
     // Wait for auto-save and Share button to appear (requires moves > 0 and game to be saved)
-    await expect(page.locator('button:has-text("Share")')).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole('button', { name: 'Share game' })).toBeVisible({ timeout: 5000 });
 
     // Screenshot: Share button visible before sharing
     await expect(page.locator('.game-controls')).toHaveScreenshot('share-button-before.png');
 
     // Click Share button
-    await page.click('button:has-text("Share")');
+    await page.getByRole('button', { name: 'Share game' }).click();
 
     // Wait for sharing to complete - share URL input appears
-    const shareInput = page.locator('input[readonly]');
+    const shareInput = page.locator('[aria-label="Share URL"]');
     await expect(shareInput).toBeVisible({ timeout: 10000 });
 
     // Capture and verify the real URL
@@ -73,7 +76,7 @@ test.describe('Game Sharing Integration', () => {
     await page.goto('/g/00000000');
 
     await expect(page.getByRole('heading', { name: 'Game Not Found' })).toBeVisible();
-    await expect(page.locator('text=Go to Home')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Go to Home' })).toBeVisible();
 
     // Screenshot: Game not found error page
     await expect(page).toHaveScreenshot('shared-game-not-found.png');
@@ -108,7 +111,7 @@ test.describe('Game Sharing Integration', () => {
     await expect(page.locator('.shared-page')).toBeVisible();
 
     // Click back to home
-    await page.click('text=Home');
+    await page.getByRole('button', { name: /Navigate back:/ }).click();
 
     // Should be on home page
     await expect(page.locator('.home-page')).toBeVisible();

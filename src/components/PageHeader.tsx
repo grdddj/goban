@@ -18,24 +18,34 @@ export default function PageHeader({
   backLabel = 'Back',
   badge,
 }: PageHeaderProps) {
-  const badgeClasses =
-    badge?.variant === 'error' ? 'text-error bg-error-bg' : 'text-success bg-success-bg';
-
   return (
     <header
-      className="flex-shrink-0 flex items-center gap-4 bg-white border border-border rounded-2xl shadow-md"
-      style={{ padding: '12px 16px' }}
+      className="flex-shrink-0 flex items-center gap-4 bg-surface rounded-2xl card"
+      style={{
+        padding: '14px 18px',
+        animation: 'slideUp 0.4s ease-out',
+      }}
     >
       <BackButton label={backLabel} />
-      <div className="flex-1">
-        <h1 className="text-xl font-semibold text-text-primary">{title}</h1>
-        {subtitle && <p className="text-sm text-text-secondary">{subtitle}</p>}
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-3">
+          <h1
+            className="text-xl font-medium text-text-primary truncate"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            {title}
+          </h1>
+          {badge && (
+            <span
+              className={`badge ${badge.variant === 'error' ? 'badge-error' : 'badge-success'}`}
+              aria-label={`Status: ${badge.text}`}
+            >
+              {badge.text}
+            </span>
+          )}
+        </div>
+        {subtitle && <p className="text-sm text-text-muted mt-0.5">{subtitle}</p>}
       </div>
-      {badge && (
-        <span className={`px-3 py-1.5 text-sm font-medium rounded-full ${badgeClasses}`}>
-          {badge.text}
-        </span>
-      )}
     </header>
   );
 }

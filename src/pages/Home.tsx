@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import GameList from '../components/GameList';
 import type { BoardSize } from '../engine/types';
 
-const BOARD_SIZES: { size: BoardSize; label: string; desc: string }[] = [
-  { size: 9, label: '9x9', desc: 'Quick game' },
-  { size: 13, label: '13x13', desc: 'Medium' },
-  { size: 19, label: '19x19', desc: 'Standard' },
+const BOARD_SIZES: { size: BoardSize; label: string; kanji: string; desc: string }[] = [
+  { size: 9, label: '9×9', kanji: '九', desc: 'Quick game' },
+  { size: 13, label: '13×13', kanji: '十三', desc: 'Medium' },
+  { size: 19, label: '19×19', kanji: '十九', desc: 'Traditional' },
 ];
 
 export default function Home() {
@@ -18,59 +18,123 @@ export default function Home() {
   };
 
   return (
-    <div
-      className="home-page min-h-screen bg-gradient-to-b from-background to-[#e8e4df]"
-      style={{ padding: '8px' }}
-    >
-      <div className="flex justify-center" style={{ padding: '40px 8px 32px' }}>
-        <div className="w-full max-w-md">
+    <div className="home-page min-h-screen bg-background relative overflow-hidden">
+      {/* Decorative elements */}
+      <div
+        className="absolute top-0 right-0 w-96 h-96 opacity-[0.03] pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle at center, var(--color-board) 0%, transparent 70%)',
+        }}
+      />
+      <div
+        className="absolute bottom-0 left-0 w-64 h-64 opacity-[0.02] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle at center, var(--color-text-primary) 0%, transparent 70%)',
+        }}
+      />
+
+      <div className="relative flex justify-center px-5 py-12 md:py-16 lg:py-20">
+        <div className="w-full max-w-lg">
           {/* Header */}
-          <header className="flex flex-col items-center text-center mb-10">
-            <div
-              className="w-20 h-20 mb-5 rounded-2xl bg-gradient-to-br from-[#e8c76a] to-[#c9a24a] flex items-center justify-center"
-              style={{ boxShadow: '0 8px 24px rgba(0,0,0,0.15)' }}
-            >
-              <div className="w-4 h-4 rounded-full bg-[#1a1a1a] shadow-md" />
+          <header
+            className="flex flex-col items-center text-center mb-14"
+            style={{ animation: 'slideUp 0.6s ease-out' }}
+          >
+            {/* Logo mark */}
+            <div className="relative mb-8">
+              <div
+                className="w-20 h-20 rounded-2xl flex items-center justify-center"
+                style={{
+                  background:
+                    'linear-gradient(145deg, var(--color-board-light) 0%, var(--color-board) 100%)',
+                  boxShadow: `
+                    0 8px 32px rgba(212, 168, 75, 0.3),
+                    0 2px 8px rgba(212, 168, 75, 0.2),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3)
+                  `,
+                }}
+              >
+                {/* Stone representation */}
+                <div className="relative">
+                  <div
+                    className="w-5 h-5 rounded-full bg-black-stone absolute -left-1 -top-1"
+                    style={{
+                      boxShadow:
+                        'inset 0 -2px 4px rgba(255,255,255,0.15), 0 2px 4px rgba(0,0,0,0.3)',
+                    }}
+                  />
+                  <div
+                    className="w-5 h-5 rounded-full bg-white-stone relative left-2 top-2"
+                    style={{
+                      boxShadow: 'inset 0 -2px 4px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.15)',
+                    }}
+                  />
+                </div>
+              </div>
+              {/* Subtle glow */}
+              <div
+                className="absolute inset-0 rounded-2xl opacity-50 blur-xl -z-10"
+                style={{ background: 'var(--color-board)' }}
+              />
             </div>
-            <h1 className="text-4xl lg:text-5xl font-bold text-text-primary mb-3 tracking-tight">
+
+            <h1
+              className="text-5xl md:text-6xl font-medium text-text-primary mb-4 tracking-tight"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
               Goban
             </h1>
-            <p className="text-text-secondary text-lg">Record, replay, and share your Go games</p>
+            <p className="text-text-secondary text-lg leading-relaxed max-w-xs">
+              Record, replay, and share your Go games
+            </p>
           </header>
 
           {/* New Game Section */}
-          <section className="mb-10">
+          <section className="mb-12" style={{ animation: 'slideUp 0.6s ease-out 0.1s both' }}>
             {!showNewGame ? (
               <button
                 onClick={() => setShowNewGame(true)}
-                className="w-full py-4 text-lg font-semibold bg-gradient-to-r from-[#1a1a1a] to-[#333] text-white rounded-2xl cursor-pointer hover:from-[#333] hover:to-[#444] transition-all active:scale-[0.98]"
-                style={{ boxShadow: '0 8px 24px rgba(0,0,0,0.2)' }}
+                className="btn btn-primary w-full py-4 text-base"
+                aria-label="Start new game"
               >
-                + New Game
+                <span className="flex items-center justify-center gap-2">
+                  <span className="text-lg opacity-70">+</span>
+                  <span>New Game</span>
+                </span>
               </button>
             ) : (
               <div
-                className="bg-white rounded-2xl"
-                style={{ padding: '24px', boxShadow: '0 8px 32px rgba(0,0,0,0.12)' }}
+                className="card"
+                style={{ animation: 'scaleIn 0.25s ease-out', padding: '24px' }}
               >
-                <h3 className="text-center text-xs font-semibold text-text-secondary uppercase tracking-wider mb-5">
+                <h3 className="text-center text-xs font-semibold text-text-muted uppercase tracking-[0.15em] mb-6">
                   Select Board Size
                 </h3>
                 <div className="grid grid-cols-3 gap-3 mb-5">
-                  {BOARD_SIZES.map(({ size, label, desc }) => (
+                  {BOARD_SIZES.map(({ size, label, kanji, desc }) => (
                     <button
                       key={size}
                       onClick={() => handleNewGame(size)}
-                      className="flex flex-col items-center py-5 px-3 bg-gradient-to-b from-[#f8f8f8] to-[#f0f0f0] border-2 border-transparent rounded-xl cursor-pointer hover:border-[#1a1a1a] hover:from-white hover:to-white transition-all active:scale-[0.97]"
+                      className="group relative flex flex-col items-center bg-hover-bg rounded-xl cursor-pointer transition-all duration-200 hover:bg-background-warm border-2 border-transparent hover:border-board"
+                      style={{ padding: '20px 12px' }}
+                      aria-label={`Create ${label} board game`}
                     >
-                      <span className="text-2xl font-bold text-text-primary">{label}</span>
-                      <span className="text-xs text-text-secondary mt-1.5 font-medium">{desc}</span>
+                      <span
+                        className="text-2xl text-text-muted mb-1 transition-colors group-hover:text-board"
+                        style={{ fontFamily: 'var(--font-display)' }}
+                      >
+                        {kanji}
+                      </span>
+                      <span className="text-sm font-semibold text-text-primary">{label}</span>
+                      <span className="text-xs text-text-muted mt-1">{desc}</span>
                     </button>
                   ))}
                 </div>
                 <button
                   onClick={() => setShowNewGame(false)}
-                  className="w-full py-2.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
+                  className="btn btn-ghost w-full py-2.5 text-sm"
+                  aria-label="Cancel new game selection"
                 >
                   Cancel
                 </button>
@@ -79,7 +143,9 @@ export default function Home() {
           </section>
 
           {/* Game List */}
-          <GameList />
+          <div style={{ animation: 'slideUp 0.6s ease-out 0.2s both' }}>
+            <GameList />
+          </div>
         </div>
       </div>
     </div>

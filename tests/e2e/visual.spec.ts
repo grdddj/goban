@@ -26,7 +26,7 @@ test.describe('Visual Regression', () => {
 
     test('new game selector open', async ({ page }) => {
       await page.goto('/');
-      await page.click('text=+ New Game');
+      await page.getByRole('button', { name: 'Start new game' }).click();
       await page.waitForSelector('text=Select Board Size');
       await expect(page).toHaveScreenshot('home-new-game-selector.png');
     });
@@ -140,7 +140,7 @@ test.describe('Visual Regression', () => {
 
       // Play one move
       await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-      await expect(page.locator('text=White to play')).toBeVisible();
+      await expect(page.locator('[aria-label="Game status"]')).toHaveText('White to play');
 
       await expect(page.locator('.game-controls')).toHaveScreenshot('controls-white-to-play.png');
     });
@@ -160,8 +160,8 @@ test.describe('Visual Regression', () => {
       await page.mouse.click(box.x + cellSize * 7, box.y + cellSize * 7);
 
       // Go back in history
-      await page.click('button[title="Previous move"]');
-      await expect(page.locator('text=Viewing history')).toBeVisible();
+      await page.getByRole('button', { name: 'Previous move' }).click();
+      await expect(page.locator('[aria-label="Game status"]')).toContainText('Reviewing');
 
       await expect(page.locator('.game-controls')).toHaveScreenshot('controls-viewing-history.png');
     });
@@ -171,8 +171,8 @@ test.describe('Visual Regression', () => {
       await page.waitForSelector('.game-controls');
 
       // Pass twice to end game
-      await page.click('button:has-text("Pass")');
-      await page.click('button:has-text("Pass")');
+      await page.getByRole('button', { name: 'Pass turn' }).click();
+      await page.getByRole('button', { name: 'Pass turn' }).click();
       await expect(page.locator('header').locator('text=Game Over')).toBeVisible();
 
       await expect(page.locator('.game-controls')).toHaveScreenshot('controls-game-over.png');
@@ -217,7 +217,7 @@ test.describe('Visual Regression', () => {
 
       // Black plays at center
       await page.mouse.click(box.x + cellSize * 5, box.y + cellSize * 5);
-      await expect(page.locator('text=White to play')).toBeVisible();
+      await expect(page.locator('[aria-label="Game status"]')).toHaveText('White to play');
 
       // Hover over a different empty intersection
       await page.mouse.move(box.x + cellSize * 3, box.y + cellSize * 3);
